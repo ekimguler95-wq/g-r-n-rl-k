@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Görünürlük — Trafik ve Yaya Oyunu (3-6 Yaş)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Twinkling Starry Sky Background -->
+  <div class="sky-bg" aria-hidden="true">
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- Confetti Container (end celebration) -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <!-- Top HUD Bar (shown during gameplay) -->
+  <header class="hud" id="hud">
+    <button class="hud-btn hud-home" id="btnHome" type="button" title="Ana Menü">
+      <span class="hud-icon" aria-hidden="true">🏠</span>
+      <span class="hud-label">Menü</span>
+    </button>
+
+    <div class="hud-progress-wrap">
+      <div class="hud-stage-badge" id="hudStageBadge">Soru 1 / 10</div>
+      <div class="hud-progress-track">
+        <div class="hud-progress-fill" id="hudProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="hud-stars" id="hudStars" title="Toplanan Yıldızlar">
+        <span class="star-icon" aria-hidden="true">⭐</span>
+        <span id="starCount">0</span>
+      </div>
+      <button class="hud-btn hud-music" id="btnMusic" type="button" aria-pressed="true" title="Müziği Aç / Kapat">
+        <span class="hud-icon" id="musicIcon" aria-hidden="true">🎵</span>
+        <span class="hud-label" id="musicLabel">Müzik Açık</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app">
+    <!-- ========== 1. START SCREEN ========== -->
+    <section class="screen active" id="screenStart" aria-label="Başlangıç Ekranı">
+      <div class="welcome-card">
+        <div class="welcome-topbar">
+          <img src="assets/emblem-right.png" alt="Jandarma" class="emblem" />
+          <div class="title-block">
+            <h1 class="rainbow-title" aria-label="Görünürlük">
+              <span>G</span><span>ö</span><span>r</span><span>ü</span><span>n</span><span>ü</span><span>r</span><span>l</span><span>ü</span><span>k</span>
+            </h1>
+            <p class="subtitle">Görünür Ol, Güvende Ol • Trafik ve Yaya Oyunu</p>
+          </div>
+          <img src="assets/emblem-left.png" alt="Trafik Jandarması" class="emblem" />
+        </div>
+
+        <div class="hero-frame">
+          <img src="assets/hero-bg.jpg" alt="Reflektörlü yelek giyen mutlu çocuklar ve kırmızı araba" class="hero-img" />
+          <span class="age-pill">3–6 Yaş</span>
+        </div>
+
+        <div class="info-pills">
+          <span class="pill pill-blue">❓ 10 Trafik &amp; Yaya Sorusu</span>
+          <span class="pill pill-yellow">🧩 3 Eşleştirme Oyunu</span>
+          <span class="pill pill-green">🎵 Hafif Müzik (Seslendirme Yok)</span>
+        </div>
+
+        <button class="btn-primary btn-start" id="btnStartAll" type="button">
+          <span aria-hidden="true">▶</span> OYUNA BAŞLA
+        </button>
+
+        <div class="quick-links">
+          <button class="btn-secondary" id="btnOnlyQuiz" type="button">Sadece 10 Soru</button>
+          <button class="btn-secondary" id="btnOnlyMatch" type="button">Sadece 3 Eşleştirme</button>
+        </div>
+
+        <button class="start-music-toggle" id="btnMusicStart" type="button" aria-pressed="true">
+          <span id="musicStartIcon" aria-hidden="true">🎵</span>
+          <span id="musicStartLabel">Müzik: Açık</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== 2. QUIZ SCREEN ========== -->
+    <section class="screen" id="screenQuiz" aria-label="Soru Ekranı">
+      <div class="game-shell">
+        <div class="question-header">
+          <div class="mascot-peek" aria-hidden="true">
+            <img src="assets/mascot.png" alt="" />
+          </div>
+          <div class="question-bubble">
+            <span class="q-chip" id="qChip">Soru 1 / 10</span>
+            <h2 class="q-text" id="qText"></h2>
+          </div>
+        </div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="feedback-bar hidden" id="quizFeedback" role="status" aria-live="polite">
+          <div class="feedback-content">
+            <span class="feedback-emoji" id="quizFeedbackEmoji" aria-hidden="true">🌟</span>
+            <span class="feedback-text" id="quizFeedbackText"></span>
+          </div>
+          <button class="btn-next hidden" id="btnQuizNext" type="button">
+            Sonraki <span aria-hidden="true">➜</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. TRANSITION SCREEN (between Quiz & Matching) ========== -->
+    <section class="screen" id="screenBridge" aria-label="Bölüm Geçişi">
+      <div class="bridge-card">
+        <img src="assets/mascot.png" alt="" class="bridge-mascot" />
+        <div class="bridge-badge">Süpersin! 🎉</div>
+        <h2 class="bridge-title">10 Soru Tamamlandı!</h2>
+        <p class="bridge-sub">Şimdi 3 eğlenceli eşleştirme oyunu seni bekliyor!</p>
+        <button class="btn-primary" id="btnGoMatching" type="button">
+          Eşleştirmeye Başla <span aria-hidden="true">➜</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== 4. MATCHING SCREEN ========== -->
+    <section class="screen" id="screenMatch" aria-label="Eşleştirme Ekranı">
+      <div class="game-shell match-shell">
+        <div class="match-header">
+          <span class="q-chip chip-yellow" id="matchChip">Eşleştirme 1 / 3</span>
+          <h2 class="q-text" id="matchTitle"></h2>
+          <p class="match-hint">Sol taraftan bir karta tıkla, sonra sağdaki eşi ile eşleştir!</p>
+        </div>
+
+        <div class="match-board" id="matchBoard">
+          <svg class="match-lines" id="matchLines" aria-hidden="true"></svg>
+          <div class="match-col" id="matchLeft"></div>
+          <div class="match-col" id="matchRight"></div>
+        </div>
+
+        <div class="feedback-bar hidden" id="matchFeedback" role="status" aria-live="polite">
+          <div class="feedback-content">
+            <span class="feedback-emoji" id="matchFeedbackEmoji" aria-hidden="true">✨</span>
+            <span class="feedback-text" id="matchFeedbackText"></span>
+          </div>
+          <button class="btn-next hidden" id="btnMatchNext" type="button">
+            Sonraki <span aria-hidden="true">➜</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. END SCREEN (NO CERTIFICATE!) ========== -->
+    <section class="screen" id="screenEnd" aria-label="Bitiş Ekranı">
+      <div class="end-card">
+        <div class="end-stars-row" aria-hidden="true">
+          <span>⭐</span><span>🌟</span><span>⭐</span>
+        </div>
+        <img src="assets/mascot.png" alt="Trafik Jandarması" class="end-mascot" />
+        <h2 class="end-title" id="endTitle">Harika Oynadın!</h2>
+        <p class="end-sub">Açık renk giy, reflektörünü tak, elini bırakma ve karanlıkta fener kullan!</p>
+
+        <div class="summary-grid" id="summaryGrid">
+          <div class="summary-tile tile-blue" id="sumQuizTile">
+            <div class="sum-icon" aria-hidden="true">❓</div>
+            <div class="sum-val" id="sumQuiz">10 / 10</div>
+            <div class="sum-label">Doğru Soru</div>
+          </div>
+          <div class="summary-tile tile-yellow" id="sumMatchTile">
+            <div class="sum-icon" aria-hidden="true">🧩</div>
+            <div class="sum-val" id="sumMatch">3 / 3</div>
+            <div class="sum-label">Eşleştirme</div>
+          </div>
+          <div class="summary-tile tile-green">
+            <div class="sum-icon" aria-hidden="true">⭐</div>
+            <div class="sum-val" id="sumStars">0</div>
+            <div class="sum-label">Yıldız</div>
+          </div>
+        </div>
+
+        <div class="end-actions">
+          <button class="btn-primary" id="btnReplay" type="button">
+            <span aria-hidden="true">🔄</span> Tekrar Oyna
+          </button>
+          <button class="btn-secondary btn-sec-lg" id="btnEndHome" type="button">
+            <span aria-hidden="true">🏠</span> Ana Menü
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
